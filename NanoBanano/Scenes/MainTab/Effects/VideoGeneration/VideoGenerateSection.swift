@@ -74,6 +74,9 @@ struct VideoGenerateSection: View {
             .presentationDetents([.fraction(0.7)])
         })
         .imageSelection(viewModel: videoGenerationViewModel, target: .general, createType: .video)
+        .onChange(of: videoGenerationViewModel.showGenerationWaitView) { _, newValue in
+            navigationManager.showGenerateWaitView = newValue
+        }
 
     }
 
